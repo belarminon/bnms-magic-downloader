@@ -1,18 +1,20 @@
 # Downloader de Videoaulas
 
-Script em Python para baixar videoaulas em lote a partir de uma lista de links (`urls.txt`), com suporte a vídeos privados do Google Classroom/Drive via cookies do navegador.
+Script em Python para baixar videoaulas em lote a partir de uma lista de links (`urls.txt`), rodando em ambiente virtual isolado (`.venv`) e com suporte automático a cookies para vídeos privados do Google Classroom/Drive.
 
 ## Estrutura do Projeto
 
 ```text
 VideoAulas/
+├── .gitignore            # Ignora .venv, downloads e relatórios locais
 ├── baixar_aulas.py       # Script principal
 ├── README.md             # Este guia
 ├── requirements.txt      # Dependências do projeto
 ├── urls.txt              # Lista de links das aulas (1 por linha)
 └── scripts/
     ├── executar.bat      # Atalho para execução no Windows (CMD)
-    └── executar.ps1      # Atalho para execução no PowerShell
+    ├── executar.ps1      # Atalho para execução no PowerShell
+    └── executar.sh       # Atalho para execução no Linux / macOS
 ```
 
 1. Preparação do Ambiente
@@ -35,23 +37,17 @@ Abra a pasta scripts/.
 
 Dê um duplo clique no arquivo executar.bat. Ele cria o .venv (na primeira vez), instala as dependências e inicia os downloads.
 
-Opção B: PowerShell
+Opção B: PowerShell (Windows)
 Abra a pasta scripts/.
 
 Clique com o botão direito em executar.ps1 e selecione "Executar com o PowerShell".
 
-Opção C: Terminal manual (Windows, Linux ou macOS)
-Na raiz do projeto:
+Opção C: Linux / macOS
+Na raiz do projeto, dê permissão de execução na primeira vez e rode o script:
 
 Bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe baixar_aulas.py
-
-# Linux/macOS:
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python baixar_aulas.py
+chmod +x scripts/executar.sh
+./scripts/executar.sh
 4. Resultados
 Os vídeos baixados ficam na pasta downloads/.
 
